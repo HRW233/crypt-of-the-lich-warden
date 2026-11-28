@@ -535,7 +535,7 @@ function inRect(px, py, r) {
 }
 
 const FINAL_FLOOR = 5;
-const BUILD_TAG = 'v4.50';
+const BUILD_TAG = 'v4.51';
 const RECORD_KEY = 'lichwarden.records.v1';
 
 const RECORD_DEFAULTS = {
@@ -4394,8 +4394,10 @@ function drawRelicGlyph(ctx, x, y, id) {
   if (!canvas) return;
 
   const fit = () => {
-    const vw = Math.max(240, window.innerWidth);
-    const vh = Math.max(160, window.innerHeight);
+    // a little air around the frame on a desktop window; phones use every pixel
+    const pad = Math.min(window.innerWidth, window.innerHeight) > 520 ? 22 : 0;
+    const vw = Math.max(240, window.innerWidth - pad * 2);
+    const vh = Math.max(160, window.innerHeight - pad * 2);
     let scale = Math.min(vw / VIEW_W, vh / VIEW_H);
     // snap to whole pixels when that still fills the limiting dimension
     if (scale > 1) {
