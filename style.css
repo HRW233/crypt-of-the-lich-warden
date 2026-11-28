@@ -1,21 +1,55 @@
+/* The page is a frame around one canvas. Everything here is static paint that
+   sits behind or around that canvas, so none of it costs a re-rasterise per
+   frame: no filters, no blurred shadows, no animation. */
+
+:root {
+  color-scheme: dark;
+  --ink: #07070b;
+  --deep: #0d0d12;
+  --edge: #23232f;
+  --lit: #ffd166;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background: #07070b;
+  background: var(--ink);
   overflow: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #07070b;
-  font-family: monospace;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: #8792a2;
   -webkit-user-select: none;
   user-select: none;
+  /* a single cold light behind the frame, so the crypt reads as lit rather
+     than pasted onto black */
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 44%, #16141f 0%, #0b0a11 52%, var(--ink) 100%),
+    var(--ink);
+}
+
+/* the lattice the crypt is built on, faded out toward the edges */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(46, 230, 200, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 230, 200, 0.04) 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 46%, #000 30%, transparent 76%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 46%, #000 30%, transparent 76%);
 }
 
 #stage {
@@ -25,6 +59,10 @@ body {
   justify-content: center;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0)
+    env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+  box-sizing: border-box;
 }
 
 canvas {
@@ -36,12 +74,43 @@ canvas {
   touch-action: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-  background: #0d0d12;
-  /* outline keeps the frame outside the box so mouse aiming maps 1:1 */
-  outline: 2px solid #22222e;
-  outline-offset: 2px;
+  background: var(--deep);
+  /* two solid rings, inside and out: a carved frame with no blur to pay for.
+     outline paints outside the border box, so mouse aiming still maps 1:1 */
+  border: 1px solid var(--edge);
+  outline: 3px solid #0b0b11;
+  outline-offset: 1px;
   /* keep the canvas on its own compositor layer; no per-frame filters or
      blurred shadows, which force a full re-rasterise on software compositors */
   transform: translateZ(0);
   will-change: transform;
+}
+
+/* only shows when scripting is off */
+.fallback {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: var(--ink);
+}
+
+.fallback h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: var(--lit);
+}
+
+.fallback p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8792a2;
+  max-width: 34ch;
 }
