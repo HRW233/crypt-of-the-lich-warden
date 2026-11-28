@@ -6,7 +6,6 @@
   color-scheme: dark;
   --ink: #07070b;
   --deep: #0d0d12;
-  --edge: #23232f;
   --lit: #ffd166;
 }
 
@@ -33,7 +32,7 @@ body {
   /* a single cold light behind the frame, so the crypt reads as lit rather
      than pasted onto black */
   background:
-    radial-gradient(ellipse 70% 60% at 50% 44%, #16141f 0%, #0b0a11 52%, var(--ink) 100%),
+    radial-gradient(ellipse 68% 56% at 50% 46%, #1c1930 0%, #0d0b16 46%, var(--ink) 92%),
     var(--ink);
 }
 
@@ -44,8 +43,8 @@ body::before {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(46, 230, 200, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(46, 230, 200, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(46, 230, 200, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 230, 200, 0.055) 1px, transparent 1px);
   background-size: 34px 34px;
   background-position: center center;
   -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 46%, #000 30%, transparent 76%);
@@ -75,11 +74,15 @@ canvas {
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
   background: var(--deep);
-  /* two solid rings, inside and out: a carved frame with no blur to pay for.
-     outline paints outside the border box, so mouse aiming still maps 1:1 */
-  border: 1px solid var(--edge);
-  outline: 3px solid #0b0b11;
-  outline-offset: 1px;
+  /* four solid rings: a carved stone frame, all of it painted once. Solid
+     box-shadow colours cost nothing to keep - no blur, no filter - and they
+     paint outside the border box, so mouse aiming still maps 1:1 */
+  border: 1px solid #2c2c3c;
+  box-shadow:
+    0 0 0 1px #05050a,
+    0 0 0 7px #0a0a10,
+    0 0 0 8px #262636,
+    0 0 0 9px #07070b;
   /* keep the canvas on its own compositor layer; no per-frame filters or
      blurred shadows, which force a full re-rasterise on software compositors */
   transform: translateZ(0);
