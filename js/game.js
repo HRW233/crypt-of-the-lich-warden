@@ -535,7 +535,7 @@ function inRect(px, py, r) {
 }
 
 const FINAL_FLOOR = 5;
-const BUILD_TAG = 'v4.51';
+const BUILD_TAG = 'v4.52';
 const RECORD_KEY = 'lichwarden.records.v1';
 
 const RECORD_DEFAULTS = {
